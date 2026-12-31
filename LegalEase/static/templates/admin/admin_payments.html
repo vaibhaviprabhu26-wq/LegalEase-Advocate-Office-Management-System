@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payments | LegalEase Admin</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #f5f3ed;
+            color: #222;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-height: 100vh;
+            background: #111;
+            color: white;
+            position: fixed;
+            left: 0;
+            top: 0;
+            padding: 30px 20px;
+        }
+
+        .logo {
+            text-align: center;
+            font-size: 25px;
+            font-weight: 700;
+            margin-bottom: 35px;
+        }
+
+        .logo span {
+            color: #d4af37;
+        }
+
+        .sidebar a {
+            display: block;
+            padding: 13px 15px;
+            margin-bottom: 8px;
+            text-decoration: none;
+            color: #ccc;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #d4af37;
+            color: #111;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            font-size: 27px;
+        }
+
+        .header p {
+            color: #777;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .search {
+            width: 100%;
+            max-width: 350px;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-family: inherit;
+            margin-bottom: 20px;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th {
+            background: #111;
+            color: #d4af37;
+            text-align: left;
+            padding: 14px;
+            font-size: 12px;
+        }
+
+        td {
+            padding: 14px;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .status {
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .pending {
+            background: #fff2cc;
+            color: #9a6b00;
+        }
+
+        .paid {
+            background: #d9f7e5;
+            color: #16743a;
+        }
+
+        .empty {
+            text-align: center;
+            padding: 35px;
+            color: #888;
+        }
+
+        @media(max-width: 768px) {
+            .sidebar {
+                width: 100%;
+                min-height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="logo">
+            Legal<span>Ease</span>
+        </div>
+
+        <a href="{{ url_for('admin.admin_dashboard') }}">
+            <i class="fa-solid fa-house"></i> Dashboard
+        </a>
+
+        <a href="{{ url_for('admin.admin_appointments') }}">
+            <i class="fa-solid fa-calendar-check"></i> Appointments
+        </a>
+
+        <a href="{{ url_for('admin.admin_payments') }}" class="active">
+            <i class="fa-solid fa-wallet"></i> Payments
+        </a>
+
+    </div>
+
+    <div class="main">
+
+        <div class="header">
+            <div>
+                <h1>Payments</h1>
+                <p>Manage client payments and payment status.</p>
+            </div>
+        </div>
+
+        <div class="card">
+
+            <input type="text"
+                   class="search"
+                   id="searchInput"
+                   placeholder="Search payments...">
+
+            <div class="table-container">
+
+                <table id="paymentTable">
+
+                    <thead>
+                        <tr>
+                            <th>Payment ID</th>
+                            <th>Appointment ID</th>
+                            <th>Client Name</th>
+                            <th>Amount</th>
+                            <th>Payment Method</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+    {% if payments %}
+
+        {% for payment in payments %}
+
+        <tr>
+
+            <td>{{ payment.get('payment_id', '-') }}</td>
+
+            <td>{{ payment.get('appointment_id', '-') }}</td>
+
+            <td>{{ payment.get('client_name', '-') }}</td>
+
+            <td>₹{{ payment.get('amount', 0) }}</td>
+
+            <td>{{ payment.get('payment_method', 'Pending') }}</td>
+
+            <td>
+                {% if payment.get('status') == 'Paid' %}
+
+                    <span class="status paid">Paid</span>
+
+                {% else %}
+
+                    <span class="status pending">Pending</span>
+
+                {% endif %}
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <tr>
+            <td colspan="6" class="empty">
+                No payments available yet.
+            </td>
+        </tr>
+
+    {% endif %}
+
+</tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        const searchInput = document.getElementById("searchInput");
+
+        searchInput.addEventListener("keyup", function () {
+
+            const searchValue = this.value.toLowerCase();
+
+            const rows = document.querySelectorAll(
+                "#paymentTable tbody tr"
+            );
+
+            rows.forEach(function (row) {
+
+                const rowText = row.innerText.toLowerCase();
+
+                row.style.display =
+                    rowText.includes(searchValue) ? "" : "none";
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

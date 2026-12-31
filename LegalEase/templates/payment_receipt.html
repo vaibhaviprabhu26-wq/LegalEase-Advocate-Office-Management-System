@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment Receipt | LegalEase</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#171717;--gold:#bd9848;--gold-light:#f8f2e4;--muted:#777;--line:#e9e5dc;--green:#23784b}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:#f3f2ef;color:var(--ink);font-family:'DM Sans',Arial,sans-serif;display:flex;align-items:center;justify-content:center}
+.page{width:100%;max-width:650px}.topline{display:flex;justify-content:space-between;align-items:center;margin:0 4px 12px;color:#777;font-size:11px;letter-spacing:1.3px;text-transform:uppercase}.topline a{color:#555;text-decoration:none;letter-spacing:0;font-size:12px;text-transform:none}.receipt{background:#fff;border:1px solid #e8e4da;border-radius:16px;overflow:hidden;box-shadow:0 12px 34px rgba(27,24,17,.07)}
+.brandbar{background:var(--ink);color:#fff;padding:19px 25px;display:flex;align-items:center;justify-content:space-between;gap:15px}.brand{display:flex;align-items:center;gap:11px}.brand-icon{width:37px;height:37px;border:1px solid rgba(205,170,93,.65);border-radius:10px;display:grid;place-items:center;color:#d8b968;font-size:20px}.brand-name{font-family:'Playfair Display',Georgia,serif;font-size:23px;font-weight:700;letter-spacing:.2px}.brand-name span{color:#d4b365}.brand-sub{color:#c6c3bd;font-size:10px;margin-top:2px}.status{display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(105,193,139,.35);background:rgba(45,140,85,.15);color:#a6e0bb;border-radius:30px;padding:7px 10px;font-size:10px;font-weight:700;letter-spacing:.8px;white-space:nowrap}
+.body{padding:25px}.heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:20px}.heading h1{font-family:'Playfair Display',Georgia,serif;font-size:25px;line-height:1.15;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:12px}.receipt-label{text-align:right;color:#a48642;font-size:10px;letter-spacing:1.2px;font-weight:700;text-transform:uppercase;padding-top:5px}.receipt-label strong{display:block;color:#333;font-size:12px;letter-spacing:0;margin-top:5px;overflow-wrap:anywhere;max-width:150px}
+.amount-panel{background:var(--gold-light);border:1px solid #eee3c7;border-radius:12px;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}.amount-panel span{font-size:12px;color:#685b3d;font-weight:600}.amount-panel small{display:block;color:#8c7d5b;font-size:10px;margin-top:3px}.amount{font-size:28px;font-weight:700;letter-spacing:-.8px;white-space:nowrap}
+.section-title{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:#8b806a;margin:0 0 10px}.details{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:11px;overflow:hidden}.detail{padding:12px 14px;min-width:0;border-bottom:1px solid var(--line)}.detail:nth-child(odd){border-right:1px solid var(--line)}.detail:nth-last-child(-n+2){border-bottom:0}.detail span{display:block;color:#888;font-size:10px;margin-bottom:5px}.detail strong{display:block;font-size:12px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}.footer{display:flex;justify-content:space-between;gap:15px;align-items:center;margin-top:17px;padding-top:14px;border-top:1px dashed #ddd8cc}.footer p{margin:0;color:#777;font-size:10px;line-height:1.5}.footer b{color:var(--green);font-size:11px;white-space:nowrap}.signatures{display:grid;grid-template-columns:1fr 100px;gap:20px;align-items:end;margin-top:22px;padding-top:15px;border-top:1px solid #eee9df}.sign-block{min-width:0}.sign-line{height:27px;border-bottom:1px solid #777;margin-bottom:7px;max-width:230px}.sign-name{font-family:'Playfair Display',Georgia,serif;font-size:14px;font-weight:700}.sign-caption{font-size:10px;color:#777;margin-top:3px}.stamp{width:88px;height:88px;border:2px solid #b69a5a;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#9c7d36;outline:1px solid #d8c89f;outline-offset:-6px;transform:rotate(-8deg);font-size:8px;font-weight:700;letter-spacing:1px;line-height:1.5}.stamp strong{font-size:11px;font-family:'Playfair Display',Georgia,serif;letter-spacing:.5px}.actions{display:flex;justify-content:center;gap:9px;margin-top:18px}.btn{border:1px solid #ddd7ca;background:#fff;color:#333;border-radius:8px;padding:10px 14px;font:600 12px 'DM Sans',sans-serif;text-decoration:none;cursor:pointer;display:inline-flex;align-items:center;gap:7px}.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.fineprint{text-align:center;color:#999;font-size:10px;margin:13px 0 0}
+@media(max-width:520px){body{padding:14px 10px;align-items:flex-start}.topline{font-size:9px}.brandbar{padding:16px}.brand-name{font-size:20px}.body{padding:18px}.heading h1{font-size:22px}.amount{font-size:24px}.detail{padding:11px 10px}.detail strong{font-size:11px}.actions{flex-wrap:wrap}.btn{justify-content:center;flex:1}.receipt-label strong{max-width:115px}.signatures{grid-template-columns:1fr 82px;gap:10px}.stamp{width:78px;height:78px}}
+@media print{body{background:#fff;padding:0;display:block}.page{max-width:100%;margin:0}.topline,.actions,.fineprint{display:none!important}.receipt{border:0;border-radius:0;box-shadow:none}.brandbar{print-color-adjust:exact;-webkit-print-color-adjust:exact}.body{padding:20px}.amount-panel{print-color-adjust:exact;-webkit-print-color-adjust:exact}.signatures{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="topline"><span>LegalEase · Client Payments</span><a href="{{ url_for('auth.payments_page') }}">← Back to payments</a></div>
+  <article class="receipt">
+    <header class="brandbar">
+      <div class="brand"><div class="brand-icon">§</div><div><div class="brand-name">Legal<span>Ease</span></div><div class="brand-sub">Advocate Case &amp; Appointment Management</div></div></div>
+      <div class="status">✓ PAYMENT VERIFIED</div>
+    </header>
+    <div class="body">
+      <div class="heading"><div><h1>Payment receipt</h1><p>Thank you. Your payment has been recorded.</p></div><div class="receipt-label">Official receipt<strong>{{ appointment.get('payment_code','—') }}</strong></div></div>
+      <div class="amount-panel"><div><span>Total amount paid</span><small>Payment confirmation</small></div><div class="amount">₹{{ '%.2f'|format(appointment.get('receipt_amount', appointment.get('payment_amount',0))|float) }}</div></div>
+      <p class="section-title">Payment &amp; appointment details</p>
+      <div class="details">
+        <div class="detail"><span>Appointment ID</span><strong>{{ appointment.get('appointment_id', appointment.get('_id','—')) }}</strong></div>
+        <div class="detail"><span>Case type</span><strong>{{ appointment.get('case_type','—') }}</strong></div>
+        <div class="detail"><span>Payment method</span><strong>{{ (appointment.get('online_payment_method') or 'Online') if appointment.get('payment_method') == 'Online' else appointment.get('payment_method','—') }}</strong></div>
+        <div class="detail"><span>Payment date</span><strong>{{ appointment.get('paid_at').strftime('%d %b %Y, %I:%M %p') if appointment.get('paid_at') and appointment.get('paid_at').strftime is defined else appointment.get('payment_date','—') }}</strong></div>
+        <div class="detail"><span>Appointment date</span><strong>{{ appointment.get('appointment_date','—') }}</strong></div>
+        <div class="detail"><span>Appointment time</span><strong>{{ appointment.get('appointment_time','—') }}</strong></div>
+        <div class="detail"><span>Transaction ID</span><strong>{{ appointment.get('payment_id', appointment.get('transaction_id','—')) }}</strong></div>
+        <div class="detail"><span>Payment status</span><strong style="color:var(--green)">{{ appointment.get('payment_status','Paid')|title }}</strong></div>
+      </div>
+      <div class="footer"><p>This receipt is generated electronically by LegalEase.<br>Keep it for your personal records.</p><b>✓ Verified payment</b></div>
+      <div class="signatures">
+        <div class="sign-block">
+          <div class="sign-line"></div>
+          <div class="sign-name">{{ advocate_name|default('Advocate Name', true) }}</div>
+          <div class="sign-caption">Advocate / Authorised Signatory</div>
+        </div>
+        <div class="stamp"><span>LEGAL EASE</span><strong>ADVOCATE</strong><span>SEAL / STAMP</span></div>
+      </div>
+      <div class="actions"><a href="{{ url_for('auth.profile') }}?page=payments">
+    ← Back to payments
+</a><button class="btn primary" onclick="window.print()">▣ Print / Save PDF</button></div>
+      <p class="fineprint">For payment queries, please contact the advocate's office.</p>
+    </div>
+  </article>
+</main>
+</body>
+</html>
